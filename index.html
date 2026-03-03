@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multifamily Underwriting V4 — Platform Overview</title>
+<meta name="description" content="Full-stack multifamily real estate analysis platform. Broker workflow automation, underwriting engine, prospecting CRM.">
+
+<!-- Open Graph / iMessage / Social Preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multifamily Underwriting V4">
+<meta property="og:description" content="Full-stack broker workflow automation. 39 tables, 19 API routers, 10 pages, 14 UW sections — all 7 phases complete.">
+<meta property="og:image" content="https://coreyallen914-rgb.github.io/v4-overview/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://coreyallen914-rgb.github.io/v4-overview/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multifamily Underwriting V4">
+<meta name="twitter:description" content="Full-stack broker workflow automation. 39 tables, 19 API routers, 10 pages — all 7 phases complete.">
+<meta name="twitter:image" content="https://coreyallen914-rgb.github.io/v4-overview/og-image.png">
+
+<!-- Apple / iMessage specific -->
+<meta name="apple-mobile-web-app-title" content="MF Underwriting V4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --raised: #18181b;
+    --border: #27272a;
+    --border-subtle: #1f1f23;
+    --fg: #ECECEC;
+    --fg-muted: #a1a1aa;
+    --fg-dim: #52525b;
+    --primary: #3B82F6;
+    --primary-dark: #2563EB;
+    --green: #10B981;
+    --orange: #F59E0B;
+    --purple: #8B5CF6;
+    --pink: #EC4899;
+    --red: #EF4444;
+    --cyan: #38BDF8;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(9,9,11,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--fg);
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .nav-title span { color: var(--primary); }
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-link:hover { background: var(--raised); color: var(--fg); }
+  .nav-link.active { background: rgba(59,130,246,0.12); color: var(--primary); }
+
+  /* ── Container ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 24px 64px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 56px 0 48px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(59,130,246,0.10);
+    border: 1px solid rgba(59,130,246,0.20);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+  .hero-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--primary); }
+  .hero p {
+    color: var(--fg-muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .hero-stat .value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 72px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-blue { background: rgba(59,130,246,0.12); color: var(--primary); }
+  .badge-green { background: rgba(16,185,129,0.12); color: var(--green); }
+  .badge-orange { background: rgba(245,158,11,0.12); color: var(--orange); }
+  .badge-purple { background: rgba(139,92,246,0.12); color: var(--purple); }
+  .badge-pink { background: rgba(236,72,153,0.12); color: var(--pink); }
+  .badge-cyan { background: rgba(56,189,248,0.12); color: var(--cyan); }
+  .badge-red { background: rgba(239,68,68,0.12); color: var(--red); }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    color: var(--fg-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+    max-width: 640px;
+    line-height: 1.6;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 48px 0;
+  }
+
+  /* ── Architecture Diagram ── */
+  .arch-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .arch-layer {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .arch-label {
+    width: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-dim);
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .arch-items {
+    display: flex;
+    flex: 1;
+    gap: 3px;
+  }
+  .arch-item {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .arch-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  .arch-item small {
+    font-size: 9px;
+    opacity: 0.7;
+    font-weight: 400;
+  }
+  .layer-ui { background: rgba(59,130,246,0.10); color: #93C5FD; }
+  .layer-state { background: rgba(139,92,246,0.10); color: #C4B5FD; }
+  .layer-api { background: rgba(16,185,129,0.10); color: #6EE7B7; }
+  .layer-data { background: rgba(245,158,11,0.10); color: #FCD34D; }
+  .layer-ext { background: rgba(236,72,153,0.10); color: #F9A8D4; }
+  .layer-infra { background: rgba(56,189,248,0.10); color: #7DD3FC; }
+
+  .connector {
+    display: flex;
+    justify-content: center;
+    padding: 3px 0;
+    margin-left: 100px;
+  }
+  .connector svg { opacity: 0.25; }
+
+  /* ── Tech Cards Grid ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .tech-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: border-color 0.15s;
+  }
+  .tech-card:hover { border-color: #3f3f46; }
+  .tech-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tech-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .tech-card-name {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .tech-card-role {
+    font-size: 11px;
+    color: var(--fg-muted);
+  }
+  .tech-card-desc {
+    font-size: 12px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Phase Cards ── */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .phase-card:hover { border-color: #3f3f46; }
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+  .phase-1::before { background: var(--primary); }
+  .phase-2::before { background: var(--green); }
+  .phase-3::before { background: var(--orange); }
+  .phase-4::before { background: var(--purple); }
+  .phase-5::before { background: var(--pink); }
+  .phase-6::before { background: var(--cyan); }
+  .phase-7::before { background: var(--red); }
+  .phase-number {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .phase-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .phase-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .status-done { background: rgba(16,185,129,0.12); color: var(--green); }
+  .phase-items {
+    list-style: none;
+    font-size: 12px;
+    color: var(--fg-muted);
+    line-height: 1.9;
+  }
+  .phase-items li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-items li::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(16,185,129,0.15);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 4L3.2 5.7L6.5 2.3' stroke='%2310B981' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* ── Vertical Workflow Pipeline ── */
+  .workflow-pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .workflow-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .workflow-step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 48px;
+  }
+  .workflow-step-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .workflow-step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .workflow-step-content {
+    flex: 1;
+    padding-bottom: 28px;
+  }
+  .workflow-step:last-child .workflow-step-content {
+    padding-bottom: 0;
+  }
+  .workflow-step:last-child .workflow-step-line {
+    display: none;
+  }
+  .workflow-step-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .workflow-step-desc {
+    font-size: 13px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+  .workflow-step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .workflow-tag {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--raised);
+    border: 1px solid var(--border);
+    color: var(--fg-muted);
+  }
+
+  /* ── Prospecting Sub-Flow ── */
+  .sub-flow {
+    margin-top: 40px;
+  }
+  .sub-flow-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sub-flow-desc {
+    color: var(--fg-muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .sub-flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .sub-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .sub-step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .sub-step-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .sub-step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 12px;
+    z-index: 1;
+  }
+  .sub-step-content {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+  .sub-step:last-child .sub-step-content { padding-bottom: 0; }
+  .sub-step:last-child .sub-step-line { display: none; }
+  .sub-step-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .sub-step-desc {
+    font-size: 12px;
+    color: var(--fg-muted);
+  }
+
+  /* ── Router Grid ── */
+  .router-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .router-item {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: border-color 0.15s;
+  }
+  .router-item:hover { border-color: #3f3f46; }
+  .router-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .router-name {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .router-desc {
+    font-size: 11px;
+    color: var(--fg-muted);
+    line-height: 1.4;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 48px 0 40px;
+    color: var(--fg-dim);
+    font-size: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .nav { padding: 0 16px; gap: 12px; }
+    .nav-title { font-size: 13px; }
+    .nav-link { padding: 5px 10px; font-size: 12px; }
+    .container { padding: 64px 16px 40px; }
+    .hero { padding: 36px 0 32px; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 14px; }
+    .hero-stats { gap: 8px; }
+    .hero-stat { padding: 10px 14px; min-width: 80px; }
+    .hero-stat .value { font-size: 20px; }
+    .hero-stat .label { font-size: 10px; }
+    .section-title { font-size: 18px; }
+    .section-desc { font-size: 13px; }
+
+    /* Stack arch diagram */
+    .arch-layer { flex-direction: column; }
+    .arch-label {
+      width: 100%;
+      padding: 8px;
+      flex-direction: row;
+      gap: 8px;
+    }
+    .arch-items { flex-wrap: wrap; }
+    .arch-item { min-width: calc(50% - 2px); flex: unset; }
+    .connector { margin-left: 0; }
+
+    .tech-grid { grid-template-columns: 1fr; }
+    .phases-grid { grid-template-columns: 1fr; }
+    .router-grid { grid-template-columns: 1fr; }
+
+    .workflow-step { gap: 14px; }
+    .workflow-step-indicator { width: 40px; }
+    .workflow-step-dot { width: 40px; height: 40px; font-size: 12px; border-radius: 12px; }
+    .workflow-step-title { font-size: 14px; }
+
+    .divider { margin: 36px 0; }
+  }
+
+  @media (max-width: 420px) {
+    .hero h1 { font-size: 24px; }
+    .hero-stats { flex-direction: column; align-items: center; }
+    .hero-stat { width: 100%; max-width: 200px; }
+    .arch-item { min-width: 100%; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1100px) {
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <div class="nav-title">V4 <span>Multifamily</span></div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#overview">Overview</a>
+    <a class="nav-link" href="#phases">Phases</a>
+    <a class="nav-link" href="#workflow">Workflow</a>
+    <a class="nav-link" href="#routers">Routers</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<div class="container">
+<div class="hero" id="overview">
+  <div class="hero-label"><div class="dot"></div> All 7 Phases Complete</div>
+  <h1>Multifamily Underwriting <span>V4</span></h1>
+  <p>Full-stack real estate analysis platform. Broker workflow automation from property import through deal close — underwriting, comps, outreach, and pipeline management.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="value">39</div><div class="label">DB Tables</div></div>
+    <div class="hero-stat"><div class="value">19</div><div class="label">API Routers</div></div>
+    <div class="hero-stat"><div class="value">10</div><div class="label">Pages</div></div>
+    <div class="hero-stat"><div class="value">145+</div><div class="label">Source Files</div></div>
+    <div class="hero-stat"><div class="value">14</div><div class="label">UW Sections</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION: Architecture Overview -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="stack">
+  <div class="section-header">
+    <span class="section-badge badge-blue">Architecture</span>
+    <h2 class="section-title">Tech Stack</h2>
+  </div>
+  <p class="section-desc">Full-stack TypeScript. Each layer communicates through typed contracts — zero runtime type mismatches, end-to-end type safety from database to UI.</p>
+
+  <div class="arch-diagram">
+    <div class="arch-layer">
+      <div class="arch-label">UI</div>
+      <div class="arch-items">
+        <div class="arch-item layer-ui">React 19<small>RSC + Client</small></div>
+        <div class="arch-item layer-ui">shadcn/ui<small>20 Components</small></div>
+        <div class="arch-item layer-ui">Tailwind v4<small>Utility CSS</small></div>
+        <div class="arch-item layer-ui">Recharts v3<small>Charts</small></div>
+        <div class="arch-item layer-ui">TanStack Table<small>Data Tables</small></div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="20" height="14"><line x1="10" y1="0" x2="10" y2="14" stroke="#52525b" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <div class="arch-layer">
+      <div class="arch-label">State</div>
+      <div class="arch-items">
+        <div class="arch-item layer-state">Zustand<small>Global State</small></div>
+        <div class="arch-item layer-state">TanStack Query<small>Server Cache</small></div>
+        <div class="arch-item layer-state">tRPC Client<small>Type-Safe RPC</small></div>
+        <div class="arch-item layer-state">Zod v4<small>Validation</small></div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="20" height="14"><line x1="10" y1="0" x2="10" y2="14" stroke="#52525b" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <div class="arch-layer">
+      <div class="arch-label">Server</div>
+      <div class="arch-items">
+        <div class="arch-item layer-api" style="flex:3">Next.js 16 — App Router<small>SSR + RSC + API Routes</small></div>
+        <div class="arch-item layer-api" style="flex:2">tRPC v11<small>19 Routers · 100+ Procedures</small></div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="20" height="14"><line x1="10" y1="0" x2="10" y2="14" stroke="#52525b" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <div class="arch-layer">
+      <div class="arch-label">Data</div>
+      <div class="arch-items">
+        <div class="arch-item layer-data" style="flex:2">Drizzle ORM<small>Type-Safe SQL</small></div>
+        <div class="arch-item layer-data">PostgreSQL<small>Supabase</small></div>
+        <div class="arch-item layer-data">ExcelJS<small>Import/Export</small></div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="20" height="14"><line x1="10" y1="0" x2="10" y2="14" stroke="#52525b" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <div class="arch-layer">
+      <div class="arch-label">Services</div>
+      <div class="arch-items">
+        <div class="arch-item layer-ext">FRED API<small>8 Metrics</small></div>
+        <div class="arch-item layer-ext">NY Fed API<small>SOFR + EFFR</small></div>
+        <div class="arch-item layer-ext">Resend<small>Email</small></div>
+        <div class="arch-item layer-ext">React Email<small>Templates</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech Detail Cards -->
+  <div style="margin-top:28px">
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(59,130,246,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg>
+          </div>
+          <div><div class="tech-card-name">Next.js 16</div><div class="tech-card-role">App Router + RSC</div></div>
+        </div>
+        <div class="tech-card-desc">Server-side rendering, React Server Components, API routes for tRPC, Turbopack dev server.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(139,92,246,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#8B5CF6" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+          </div>
+          <div><div class="tech-card-name">tRPC v11</div><div class="tech-card-role">Type-Safe API</div></div>
+        </div>
+        <div class="tech-card-desc">19 sub-routers, 100+ procedures. End-to-end type safety from DB schema to UI.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(245,158,11,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div><div class="tech-card-name">PostgreSQL + Drizzle</div><div class="tech-card-role">Supabase Database</div></div>
+        </div>
+        <div class="tech-card-desc">39 tables. Drizzle ORM with type-safe queries. Supabase-hosted PostgreSQL.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(16,185,129,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <div><div class="tech-card-name">TanStack Table</div><div class="tech-card-role">Data Tables</div></div>
+        </div>
+        <div class="tech-card-desc">Expandable rows, bulk selection, column chooser, inline editing, keyboard nav, pagination.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(236,72,153,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#EC4899" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><div class="tech-card-name">Resend + React Email</div><div class="tech-card-role">Mail Merge</div></div>
+        </div>
+        <div class="tech-card-desc">Batch email sends (100/call). Open/click tracking. Template system with merge fields.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="tech-card-icon" style="background:rgba(239,68,68,0.10)">
+            <svg width="16" height="16" fill="none" stroke="#EF4444" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div><div class="tech-card-name">PDF Export</div><div class="tech-card-role">4 Templates</div></div>
+        </div>
+        <div class="tech-card-desc">UW Summary, BPO Simple, Comp Survey, Full BPO. Server-side rendering via @react-pdf.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION: Implementation Phases -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="phases">
+  <div class="section-header">
+    <span class="section-badge badge-purple">Roadmap</span>
+    <h2 class="section-title">Implementation Phases</h2>
+  </div>
+  <p class="section-desc">7 phases from comps engine through loan analysis. All phases complete.</p>
+
+  <div class="phases-grid">
+    <div class="phase-card phase-1">
+      <div class="phase-number" style="color:var(--primary)">Phase 1</div>
+      <div class="phase-title">Comps Engine</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Rent comps table + router + UI</li>
+        <li>Sale comps table + CoStar import</li>
+        <li>Comp averages per property</li>
+        <li>Apartments.com integration</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-2">
+      <div class="phase-number" style="color:var(--green)">Phase 2</div>
+      <div class="phase-title">PDF & Deliverables</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>PDF export engine</li>
+        <li>1-page UW summary template</li>
+        <li>BPO template</li>
+        <li>Comp survey PDFs</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-3">
+      <div class="phase-number" style="color:var(--orange)">Phase 3</div>
+      <div class="phase-title">Email + Drip Engine</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Email template matrix</li>
+        <li>Drip sequences + steps tables</li>
+        <li>Drip enrollment + automation</li>
+        <li>Resend batch send + tracking</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-4">
+      <div class="phase-number" style="color:var(--purple)">Phase 4</div>
+      <div class="phase-title">T12 & RR Upload</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Token-based upload portal</li>
+        <li>Public owner upload page</li>
+        <li>T12/RR parser to UW model</li>
+        <li>Broker notification on upload</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-5">
+      <div class="phase-number" style="color:var(--pink)">Phase 5</div>
+      <div class="phase-title">Call Scheduling + Scripts</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Auto-schedule follow-up calls</li>
+        <li>30-day touch cadence widget</li>
+        <li>Property-intel call scripts</li>
+        <li>Call script modal + talking points</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-6">
+      <div class="phase-number" style="color:var(--cyan)">Phase 6</div>
+      <div class="phase-title">LinkedIn Automation</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Content generation engine</li>
+        <li>Post scheduling + calendar</li>
+        <li>Target table management</li>
+        <li>Post card previews</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-7" style="grid-column: 1 / -1;">
+      <div class="phase-number" style="color:var(--red)">Phase 7</div>
+      <div class="phase-title">Loan Analysis</div>
+      <div class="phase-status status-done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4.2 7.2L8 3" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Complete</div>
+      <ul class="phase-items">
+        <li>Agency loan sizing calculator</li>
+        <li>Fannie vs Freddie vs Bridge comparison</li>
+        <li>Amortization schedule display</li>
+        <li>Loan scenario modeling panel</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION: Broker Workflow Pipeline -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="workflow">
+  <div class="section-header">
+    <span class="section-badge badge-pink">Workflow</span>
+    <h2 class="section-title">Broker Workflow Pipeline</h2>
+  </div>
+  <p class="section-desc">End-to-end outreach automation: from property import through deal close. Every step is tracked, measured, and feeds the next.</p>
+
+  <div class="workflow-pipeline">
+    <!-- Step 1 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(59,130,246,0.15); color:var(--primary)">1</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(59,130,246,0.3), rgba(59,130,246,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--primary)">Import</div>
+        <div class="workflow-step-desc">Bulk import properties from CoStar CSV, Excel templates, or manual entry. Automatically populates property records with address, units, year built, and owner data.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">CoStar CSV</span>
+          <span class="workflow-tag">Excel Template</span>
+          <span class="workflow-tag">Manual Entry</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(59,130,246,0.15); color:var(--primary)">2</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(59,130,246,0.3), rgba(16,185,129,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--primary)">Enrich</div>
+        <div class="workflow-step-desc">Auto-enrich with owner contact info, unit mixes, submarket data, expense benchmarks, and market calibrations.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">Owner Lookup</span>
+          <span class="workflow-tag">Unit Mixes</span>
+          <span class="workflow-tag">Submarket Data</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(16,185,129,0.15); color:var(--green)">3</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(16,185,129,0.3), rgba(245,158,11,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--green)">Underwrite</div>
+        <div class="workflow-step-desc">14-section underwriting model with real-time formula recalculation. Income, expenses, NOI, returns, financing, renovation, exit analysis — all client-side, instant feedback.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">14 UW Sections</span>
+          <span class="workflow-tag">Real-Time Formulas</span>
+          <span class="workflow-tag">Auto-UW Pipeline</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(245,158,11,0.15); color:var(--orange)">4</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(245,158,11,0.3), rgba(236,72,153,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--orange)">Pull Comps</div>
+        <div class="workflow-step-desc">Rent comps from apartments.com + supplemental sources. Sale comps from CoStar transactions. Averages calculated per property for pricing validation.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">Rent Comps</span>
+          <span class="workflow-tag">Sale Comps</span>
+          <span class="workflow-tag">CoStar Import</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(236,72,153,0.15); color:var(--pink)">5</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(236,72,153,0.3), rgba(139,92,246,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--pink)">Outreach</div>
+        <div class="workflow-step-desc">Bulk select owners, choose email template, preview merge fields, send via Resend. Open/click tracking with pixel integration. Drip sequences for multi-touch campaigns.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">Mail Merge</span>
+          <span class="workflow-tag">Drip Sequences</span>
+          <span class="workflow-tag">Open Tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(139,92,246,0.15); color:var(--purple)">6</div>
+        <div class="workflow-step-line" style="background: linear-gradient(to bottom, rgba(139,92,246,0.3), rgba(56,189,248,0.08))"></div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--purple)">Follow Up</div>
+        <div class="workflow-step-desc">Auto-scheduled follow-up calls 1-2 days after email. Property-intel call scripts with comps, history, and talking points. 30-day touch cadence tracking.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">Auto-Schedule</span>
+          <span class="workflow-tag">Call Scripts</span>
+          <span class="workflow-tag">Touch Cadence</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="workflow-step">
+      <div class="workflow-step-indicator">
+        <div class="workflow-step-dot" style="background:rgba(56,189,248,0.15); color:var(--cyan)">7</div>
+      </div>
+      <div class="workflow-step-content">
+        <div class="workflow-step-title" style="color:var(--cyan)">Pipeline & Close</div>
+        <div class="workflow-step-desc">Kanban deal board with stage transitions. T12/rent roll upload portal for owners. BPO generation queue with broker review. PDF export and email delivery to close the loop.</div>
+        <div class="workflow-step-tags">
+          <span class="workflow-tag">Kanban Board</span>
+          <span class="workflow-tag">T12 Upload</span>
+          <span class="workflow-tag">BPO Queue</span>
+          <span class="workflow-tag">PDF Export</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prospecting Sub-Flow -->
+  <div class="sub-flow">
+    <div class="sub-flow-title">
+      <span class="section-badge badge-green">Detail</span>
+      Prospecting Automation Flow
+    </div>
+    <div class="sub-flow-desc">Inside the outreach step — a 6-stage cycle that turns a cold list into warm conversations.</div>
+
+    <div class="sub-flow-steps">
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(59,130,246,0.12); color:var(--primary)">&#9632;</div>
+          <div class="sub-step-line" style="background:linear-gradient(to bottom, rgba(59,130,246,0.2), rgba(236,72,153,0.1))"></div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--primary)">Bulk Select</div>
+          <div class="sub-step-desc">Properties or owners from table with checkbox selection</div>
+        </div>
+      </div>
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(236,72,153,0.12); color:var(--pink)">&#9993;</div>
+          <div class="sub-step-line" style="background:linear-gradient(to bottom, rgba(236,72,153,0.2), rgba(16,185,129,0.1))"></div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--pink)">Mail Merge</div>
+          <div class="sub-step-desc">Template + merge fields + Resend batch send</div>
+        </div>
+      </div>
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(16,185,129,0.12); color:var(--green)">&#9673;</div>
+          <div class="sub-step-line" style="background:linear-gradient(to bottom, rgba(16,185,129,0.2), rgba(245,158,11,0.1))"></div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--green)">Track Opens</div>
+          <div class="sub-step-desc">Resend pixel tracking + email log queries</div>
+        </div>
+      </div>
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(245,158,11,0.12); color:var(--orange)">&#9202;</div>
+          <div class="sub-step-line" style="background:linear-gradient(to bottom, rgba(245,158,11,0.2), rgba(139,92,246,0.1))"></div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--orange)">Auto-Schedule</div>
+          <div class="sub-step-desc">Follow-up call queued 1-2 days after delivery</div>
+        </div>
+      </div>
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(139,92,246,0.12); color:var(--purple)">&#9742;</div>
+          <div class="sub-step-line" style="background:linear-gradient(to bottom, rgba(139,92,246,0.2), rgba(56,189,248,0.1))"></div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--purple)">Dial + Script</div>
+          <div class="sub-step-desc">tel: link auto-dial + generated property-intel script</div>
+        </div>
+      </div>
+      <div class="sub-step">
+        <div class="sub-step-indicator">
+          <div class="sub-step-dot" style="background:rgba(56,189,248,0.12); color:var(--cyan)">&#9998;</div>
+        </div>
+        <div class="sub-step-content">
+          <div class="sub-step-title" style="color:var(--cyan)">Log & Record</div>
+          <div class="sub-step-desc">Outcome, notes, next touch date — feeds back into cadence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION: tRPC Routers -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="routers">
+  <div class="section-header">
+    <span class="section-badge badge-green">API</span>
+    <h2 class="section-title">tRPC Routers (19)</h2>
+  </div>
+  <p class="section-desc">All routers merge into a single AppRouter type. Every procedure is end-to-end typed with Zod validation — zero runtime mismatches.</p>
+
+  <div class="router-grid">
+    <div class="router-item"><div class="router-dot" style="background:var(--primary)"></div><div><div class="router-name">property</div><div class="router-desc">CRUD, bulk actions (dialer, mail merge, comps, enrichment)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--primary)"></div><div><div class="router-name">owner</div><div class="router-desc">CRUD, nested property queries, bulk actions</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--primary)"></div><div><div class="router-name">underwriting</div><div class="router-desc">UW model CRUD (create, list, update, delete versions)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--green)"></div><div><div class="router-name">call_log</div><div class="router-desc">Call logging (create, list, update outcomes)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--green)"></div><div><div class="router-name">call_script</div><div class="router-desc">Property-intel call scripts with comps + history</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--pink)"></div><div><div class="router-name">email</div><div class="router-desc">Mail merge send, email logs, open/click tracking</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--orange)"></div><div><div class="router-name">lookup</div><div class="router-desc">All 10 settings/lookup table CRUD operations</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--fg-muted)"></div><div><div class="router-name">notes</div><div class="router-desc">Property/owner note management with search</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--green)"></div><div><div class="router-name">prospect</div><div class="router-desc">Prospect tracking (status, priority, contact info)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--purple)"></div><div><div class="router-name">pipeline</div><div class="router-desc">Deal stage transitions (tracking through funnel)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--cyan)"></div><div><div class="router-name">financial_data</div><div class="router-desc">FRED + NY Fed cached fetcher (4h cache, 10 metrics)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--orange)"></div><div><div class="router-name">rent_comp</div><div class="router-desc">Rent comparable queries, bulk run, averages</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--orange)"></div><div><div class="router-name">sale_comp</div><div class="router-desc">Sale comparable queries, CoStar import</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--pink)"></div><div><div class="router-name">drip</div><div class="router-desc">Drip campaign management (sequences, steps, enrollments)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--cyan)"></div><div><div class="router-name">linkedin</div><div class="router-desc">LinkedIn post scheduler, content generation</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--fg-muted)"></div><div><div class="router-name">upload</div><div class="router-desc">File upload handlers (token gen, doc storage)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--purple)"></div><div><div class="router-name">loan_scenario</div><div class="router-desc">Alternative loan terms modeling + comparison</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--fg-muted)"></div><div><div class="router-name">task</div><div class="router-desc">Background job tracking (progress, cancellation)</div></div></div>
+    <div class="router-item"><div class="router-dot" style="background:var(--red)"></div><div><div class="router-name">bpo_queue</div><div class="router-desc">BPO generation queue: review, approve, send via Resend</div></div></div>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<div class="footer">
+  Multifamily Underwriting V4 &mdash; All 7 Phases Complete &mdash; March 2026
+</div>
+
+</div><!-- /container -->
+
+<script>
+  // Smooth scroll nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const href = link.getAttribute('href');
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Update active nav on scroll
+  const sections = document.querySelectorAll('.section[id], .hero[id]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        // Map section IDs to nav hrefs
+        const map = { overview: '#overview', stack: '#overview', phases: '#phases', workflow: '#workflow', routers: '#routers' };
+        const href = map[id] || `#${id}`;
+        const link = document.querySelector(`.nav-link[href="${href}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
